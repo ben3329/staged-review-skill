@@ -1,0 +1,8 @@
+{
+  "name": "usage-teams-notify",
+  "version": "1.0.0",
+  "description": "Claude Code 구독 사용량(5시간·주간 한도)을 매일 지정 시각에 MS Teams로 자동 알림합니다. claude.ai 클라우드 routine(RemoteTrigger)으로 만들어져 세션·PC가 꺼져 있어도 정시에 발동하며, haiku 1토큰 호출의 rate-limit 응답 헤더에서 사용량을 읽어 예쁜 AdaptiveCard로 전송합니다.",
+  "author": {
+    "name": "ben3329"
+  }
+}
