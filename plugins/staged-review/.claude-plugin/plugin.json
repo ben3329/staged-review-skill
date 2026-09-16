@@ -1,6 +1,6 @@
 {
   "name": "staged-review",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Iterative code review loop for git staged changes using 6 specialized parallel review agents with adaptive model tiering. Reviews, fixes, and repeats until clean.",
   "author": {
     "name": "ben3329"

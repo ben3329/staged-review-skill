@@ -20,14 +20,14 @@ Options:
 
 ```
 /staged-review:staged-review fast          # force light tier (all sonnet)
-/staged-review:staged-review deep          # force deep tier (fable/opus)
+/staged-review:staged-review deep          # force deep tier (all opus)
 /staged-review:staged-review model=opus    # force one model for all agents
 ```
 
 ## How it works
 
 1. Reads `git diff --cached` to get staged changes
-2. Assesses complexity (size, blast radius, risky paths) and picks a tier — **light / standard / deep** — which decides each agent's model (sonnet → opus → fable)
+2. Assesses complexity (size, blast radius, risky paths) and picks a tier — **light / standard / deep** — which decides each agent's model (sonnet → opus)
 3. Launches 6 review agents in parallel:
    - **sr-bugs** — bugs, logic errors, edge cases (verifies assumptions by reading callee definitions)
    - **sr-security** — security vulnerabilities (traces taint flow across files)
@@ -44,4 +44,4 @@ Options:
 |------|---------|--------------------|-------------|--------|
 | light | <100 lines, ≤3 files, no external references | sonnet | sonnet | sonnet |
 | standard | default | opus | sonnet | sonnet |
-| deep | >500 lines, >8 files, reach ≥5, or risky paths (auth/payment/schema/…) | fable | fable | opus |
+| deep | >500 lines, >8 files, reach ≥5, or risky paths (auth/payment/schema/…) | opus | opus | opus |

@@ -1,6 +1,6 @@
 ---
 description: Iterative code review loop on staged changes with 6 parallel specialized agents and adaptive model tiering. Fixes issues and repeats until clean.
-argument-hint: "[fast|deep] [model=sonnet|opus|fable|haiku]"
+argument-hint: "[fast|deep] [model=sonnet|opus|haiku]"
 allowed-tools: [Bash, Edit, Agent, Read, Glob, Grep]
 ---
 
@@ -40,14 +40,14 @@ Model assignment per tier — pass via the Agent tool's `model` parameter:
 
 | Agent | light | standard | deep |
 |---|---|---|---|
-| sr-bugs | sonnet | opus | fable |
-| sr-impact | sonnet | opus | fable |
-| sr-security | sonnet | sonnet | fable |
+| sr-bugs | sonnet | opus | opus |
+| sr-impact | sonnet | opus | opus |
+| sr-security | sonnet | sonnet | opus |
 | sr-quality | sonnet | sonnet | opus |
 | sr-performance | sonnet | sonnet | opus |
 | sr-consistency | sonnet | sonnet | opus |
 
-**User overrides** (from arguments above): `fast` forces the light tier, `deep` forces the deep tier, `model=<sonnet|opus|fable|haiku>` forces that model for ALL agents. If no arguments, use the computed tier. When a tier or model is forced, still compute the SIZE/REACH/RISK signals — they feed the iteration header and the sr-impact leads in Step 3 — except with `fast`, where the REACH grep may be skipped (show `reach: skipped` in the header and omit the sr-impact leads line).
+**User overrides** (from arguments above): `fast` forces the light tier, `deep` forces the deep tier, `model=<sonnet|opus|haiku>` forces that model for ALL agents. If no arguments, use the computed tier. When a tier or model is forced, still compute the SIZE/REACH/RISK signals — they feed the iteration header and the sr-impact leads in Step 3 — except with `fast`, where the REACH grep may be skipped (show `reach: skipped` in the header and omit the sr-impact leads line).
 
 ### Step 3: Launch review agents in parallel
 
